@@ -1,0 +1,107 @@
+# ----------------------------------------------------
+# SwiftLint Configuration
+# ----------------------------------------------------
+# This ruleset balances code quality with developer
+# productivity. Suitable for production & interviews.
+# ----------------------------------------------------
+
+# Paths
+excluded:
+  - .git
+  - Pods
+  - DerivedData
+  - SecureListAppTests
+  - SecureListAppUITests
+  - fastlane
+  - build
+
+# Reporter
+reporter: xcode
+
+# ----------------------------------------------------
+# Disabled Rules (Too noisy / low value)
+# ----------------------------------------------------
+disabled_rules:
+  - trailing_whitespace
+  - todo
+  - comment_spacing
+  - vertical_whitespace
+  - opening_brace
+  - statement_position
+
+# ----------------------------------------------------
+# Opt-in Rules (High signal)
+# ----------------------------------------------------
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - closure_spacing
+  - fatal_error_message
+  - force_unwrapping
+  - first_where
+  - overridden_super_call
+  - redundant_nil_coalescing
+  - weak_delegate
+  - yoda_condition
+  - switch_case_alignment
+
+# ----------------------------------------------------
+# Rule Configurations
+# ----------------------------------------------------
+
+# Naming
+identifier_name:
+  min_length: 2
+  max_length: 40
+  excluded:
+    - id
+    - x
+    - y
+    - z
+
+type_name:
+  min_length: 3
+  max_length: 50
+
+# Functions
+function_body_length:
+  warning: 40
+  error: 60
+
+function_parameter_count:
+  warning: 4
+  error: 6
+
+# Files
+file_length:
+  warning: 400
+  error: 600
+
+# Lines
+line_length:
+  warning: 120
+  error: 150
+  ignores_comments: true
+  ignores_strings: true
+
+# Complexity
+cyclomatic_complexity:
+  warning: 10
+  error: 15
+
+# ----------------------------------------------------
+# Force Rules (Encourage Safe Code)
+# ----------------------------------------------------
+force_cast: warning
+force_try: warning
+
+# ----------------------------------------------------
+# Analyzer Rules (Optional – slower but useful)
+# ----------------------------------------------------
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+
+# ----------------------------------------------------
+# End of file
+# ----------------------------------------------------

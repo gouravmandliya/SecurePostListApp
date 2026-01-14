@@ -1,0 +1,30 @@
+//
+//  PostService.swift
+//  SecureListApp
+//
+//  Created by Gourav Mandliya on 11/01/26.
+//
+
+import Foundation
+
+protocol PostFetching {
+    func fetchPosts() async throws -> [Post]
+    func fetchPost(id: Int) async throws -> Post
+}
+
+final class PostService: PostFetching {
+
+    private let client: APIClientProtocol
+
+    init(client: APIClientProtocol = APIClient()) {
+        self.client = client
+    }
+
+    func fetchPosts() async throws -> [Post] {
+        try await client.request(PostEndpoint.posts)
+    }
+
+    func fetchPost(id: Int) async throws -> Post {
+        try await client.request(PostEndpoint.postDetail(id: id))
+    }
+}
