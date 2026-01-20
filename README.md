@@ -21,6 +21,17 @@ This project is intentionally kept simple in features, while focusing on **code 
 
 ---
 
+## iPhone Screenshots
+
+| Posts List | Post Detail |
+|-----------|-------------|
+| <img width="1206" height="2622" alt="Simulator Screenshot - iPhone 17 - 2026-01-20 at 18 12 44" src="https://github.com/user-attachments/assets/d05735bd-8cf2-41f5-883b-08cee74d835a" /> | <img width="1206" height="2622" alt="Simulator Screenshot - iPhone 17 - 2026-01-20 at 18 12 47" src="https://github.com/user-attachments/assets/181d8602-8a13-4c28-bdaf-fb04affb3ed3" /> |
+
+| Service Alert | Jailbroken device alert | No Network alert |
+|-----------|-------------|-------------|
+| <img width="1206" height="2622" alt="Simulator Screenshot - iPhone 17 - 2026-01-20 at 18 12 34" src="https://github.com/user-attachments/assets/cf15506f-eb11-497b-b5ab-32ec83298ca2" /> |  <img width="1206" height="2622" alt="Simulator Screenshot - iPhone 17 - 2026-01-20 at 18 44 12" src="https://github.com/user-attachments/assets/5e254b7d-a881-4ebc-8f08-3593897c3a9b" /> |<img width="1206" height="2622" alt="Simulator Screenshot - iPhone 17 - 2026-01-20 at 18 44 29" src="https://github.com/user-attachments/assets/2b4e7303-ff72-4c31-980d-aa1fb6008c1d" /> |
+
+
 ## Tech Stack
 
 * **Language:** Swift
