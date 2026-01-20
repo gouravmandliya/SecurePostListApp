@@ -57,7 +57,7 @@ final class PostFlowUITests: XCTestCase {
 
         firstCell.tap()
 
-        let backButton = app.navigationBars.buttons["Back"]
+        let backButton = app.navigationBars.buttons.element(boundBy: 0)
         XCTAssertTrue(backButton.waitForExistence(timeout: 10))
 
         backButton.tap()

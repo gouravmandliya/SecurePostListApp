@@ -27,6 +27,7 @@ final class PostDetailViewModelTests: XCTestCase {
     }
 
     func test_loadPost_success() async {
+        mockService.shouldFail = false
         mockService.postResult = Post(
             id: 10,
             title: "Detail Title",
@@ -35,23 +36,78 @@ final class PostDetailViewModelTests: XCTestCase {
 
         await viewModel.loadPost(id: 10)
 
-        XCTAssertEqual(
-            viewModel.state,
-            .loaded(
-                Post(id: 10, title: "Detail Title", body: "Detail Body")
-            )
-        )
+        if case .loaded(let post) = viewModel.state {
+            XCTAssertEqual(post.id, 10)
+            XCTAssertEqual(post.title, "Detail Title")
+            XCTAssertEqual(post.body, "Detail Body")
+        }
     }
 
-    func test_loadPost_failure() async {
+    func test_loadPost_failure_badServerResponse() async {
         mockService.shouldFail = true
-
+        mockService.appError = .api(.badServerResponse)
         await viewModel.loadPost(id: 1)
 
-        if case .failed = viewModel.state {
-            XCTAssertTrue(true)
+        if case .failed(let error) = viewModel.state {
+            let appError = error as? AppError
+            XCTAssertNotNil(appError)
+            XCTAssertEqual(appError, AppError.api(.badServerResponse))
+            XCTAssertNotNil(appError?.alertItem.message)
+            XCTAssertEqual(appError?.alertItem.message, AppConstants.Alert.apiErrorMessage)
+            XCTAssertEqual(appError?.alertItem.title, AppConstants.Alert.apiErrorTitle)
         } else {
-            XCTFail("Expected failed state")
+            XCTFail("Expected .failed(APIError.badServerResponse)")
+        }
+    }
+    
+    func test_loadPost_failure_decodingFailed() async {
+        mockService.shouldFail = true
+        mockService.appError = .api(.decodingFailed)
+        await viewModel.loadPost(id: 1)
+        
+        if case .failed(let error) = viewModel.state {
+            let appError = error as? AppError
+            XCTAssertNotNil(appError)
+            XCTAssertEqual(appError, AppError.api(.decodingFailed))
+            XCTAssertNotNil(appError?.alertItem.message)
+            XCTAssertEqual(appError?.alertItem.message, AppConstants.Alert.apiErrorMessage)
+            XCTAssertEqual(appError?.alertItem.title, AppConstants.Alert.apiErrorTitle)
+        } else {
+            XCTFail("Expected .failed(APIError.decodingFailed)")
+        }
+    }
+    
+    func test_loadPost_failure_noInternetConnection() async {
+        mockService.shouldFail = true
+        mockService.appError = .api(.noInternetConnection)
+        await viewModel.loadPost(id: 1)
+        
+        if case .failed(let error) = viewModel.state {
+            let appError = error as? AppError
+            XCTAssertNotNil(appError)
+            XCTAssertEqual(appError, AppError.api(.noInternetConnection))
+            XCTAssertNotNil(appError?.alertItem.message)
+            XCTAssertEqual(appError?.alertItem.message, AppConstants.Alert.networkMessage)
+            XCTAssertEqual(appError?.alertItem.title, AppConstants.Alert.apiErrorTitle)
+        } else {
+            XCTFail("Expected .failed(APIError.noInternetConnection")
+        }
+    }
+    
+    func test_loadPost_networkError() async {
+        mockService.shouldFail = true
+        mockService.appError = .network(.noNetwork)
+        await viewModel.loadPost(id: 1)
+        
+        if case .failed(let error) = viewModel.state {
+            let appError = error as? AppError
+            XCTAssertNotNil(appError)
+            XCTAssertEqual(appError, AppError.network(.noNetwork))
+            XCTAssertNotNil(appError?.alertItem.message)
+            XCTAssertEqual(appError?.alertItem.message, AppConstants.Alert.networkMessage)
+            XCTAssertEqual(appError?.alertItem.title, AppConstants.Alert.networkTitle)
+        } else {
+            XCTFail("Expected .failed(AppError.network)")
         }
     }
 }

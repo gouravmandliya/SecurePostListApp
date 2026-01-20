@@ -18,7 +18,10 @@ struct SecureListApp: App {
             case .safe:
                 AppCoordinator()
             case .jailbroken:
-                JailbreakAlertView()
+                FailureContainer()
+                    .alert(item: .constant(AppError.security(.deviceJailbroken).alertItem)) { item in
+                        Alert(title: Text(item.title), message: Text(item.message)
+                    )}
             }
         }
     }

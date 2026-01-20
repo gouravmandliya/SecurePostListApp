@@ -10,7 +10,7 @@ import SwiftUI
 struct AppCoordinator: View {
 
     @StateObject private var navigator: AppNavigator = AppNavigator()
-
+    
     var body: some View {
         NavigationStack(path: $navigator.path) {
             PostListView(navigator: navigator)

@@ -108,7 +108,7 @@
 				F220861E2F1385F6002243C2 /* Sources */,
 				F220861F2F1385F6002243C2 /* Frameworks */,
 				F22086202F1385F6002243C2 /* Resources */,
-				F2F3F04B2F14AE8000B1F9F0 /* ShellScript */,
+				F2F3F04B2F14AE8000B1F9F0 /* SwiftLint */,
 			);
 			buildRules = (
 			);
@@ -240,7 +240,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		F2F3F04B2F14AE8000B1F9F0 /* ShellScript */ = {
+		F2F3F04B2F14AE8000B1F9F0 /* SwiftLint */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -249,6 +249,7 @@
 			);
 			inputPaths = (
 			);
+			name = SwiftLint;
 			outputFileListPaths = (
 			);
 			outputPaths = (

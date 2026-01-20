@@ -10,31 +10,24 @@ import Combine
 final class PostListViewModel: ObservableObject {
 
     @Published private(set) var state: LoadingState<[Post]> = .idle
-    
     private let service: PostFetching
-    private let networkMonitor: NetworkMonitoring
 
-    init(service: PostFetching = PostService(), networkMonitor: NetworkMonitoring = NetworkMonitor()) {
+    init(service: PostFetching = PostService()) {
         self.service = service
-        self.networkMonitor = networkMonitor
-        self.networkMonitor.startMonitoring()
     }
 
     func loadPosts() async {
-        guard networkMonitor.status == .connected else {
-            state = .failed("No internet connection")
+        guard NetworkMonitor.shared.status == .connected else {
+            state = .failed(AppError.network(.noNetwork))
             return
         }
+        
         state = .loading
         do {
             let posts = try await service.fetchPosts()
             state = .loaded(posts)
-        } catch {
-            state = .failed("Unable to load posts")
+        } catch let error {
+            state = .failed(error)
         }
-    }
-    
-    deinit {
-        networkMonitor.stopMonitoring()
     }
 }

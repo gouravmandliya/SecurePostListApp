@@ -12,29 +12,22 @@ enum NetworkStatus: Equatable {
     case disconnected
 }
 
-protocol NetworkMonitoring {
-    var status: NetworkStatus { get }
-    func startMonitoring()
-    func stopMonitoring()
-}
+final class NetworkMonitor {
+    var status: NetworkStatus = .connected // Assume connected initially
 
-final class NetworkMonitor: NetworkMonitoring {
-
+    static let shared = NetworkMonitor()
+    
     private let monitor = NWPathMonitor()
     private let queue = DispatchQueue(label: "NetworkMonitorQueue")
 
-    private(set) var status: NetworkStatus = .connected
-
-    func startMonitoring() {
+    private init() {
         monitor.pathUpdateHandler = { [weak self] path in
-            self?.status = path.status == .satisfied
-                ? .connected
-                : .disconnected
-        }
-        monitor.start(queue: queue)
+           self?.status = path.status == .satisfied ? .connected : .disconnected
+      }
+      monitor.start(queue: queue)
     }
 
-    func stopMonitoring() {
+    deinit {
         monitor.cancel()
     }
 }

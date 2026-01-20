@@ -12,20 +12,21 @@ final class PostServiceMock: PostFetching {
     var postsResult: [Post]?
     var postResult: Post?
     var shouldFail = false
+    var appError: AppError = .api(.badServerResponse)
 
     func fetchPosts() async throws -> [Post] {
         if shouldFail {
-            throw APIError.invalidResponse
+            throw appError
         }
         return postsResult ?? []
     }
 
     func fetchPost(id: Int) async throws -> Post {
         if shouldFail {
-            throw APIError.invalidResponse
+            throw appError
         }
         guard let post = postResult else {
-            throw APIError.decodingFailed
+            throw appError
         }
         return post
     }
