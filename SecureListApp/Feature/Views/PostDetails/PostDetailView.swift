@@ -10,7 +10,7 @@ import SwiftUI
 struct PostDetailView: View {
 
     let postId: Int
-    let navigator: AppNavigator
+    @EnvironmentObject var navigator: AppNavigator
 
     @State private var alert: AlertItem?
     @StateObject private var viewModel = PostDetailViewModel()

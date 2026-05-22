@@ -25,3 +25,15 @@ class AppNavigator: ObservableObject {
         path.removeLast(path.count)
     }
 }
+
+extension AppNavigator {
+    
+    @ViewBuilder func view(for route: AppRoute) -> some View {
+        switch route {
+        case .posts(.list):
+            PostListView()
+        case .posts(.detail(postId: let id)):
+            PostDetailView(postId: id)
+        }
+    }
+}

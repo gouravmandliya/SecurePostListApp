@@ -7,7 +7,7 @@
 
 @testable import SecureListApp
 
-final class PostServiceMock: PostFetching {
+final class PostServiceMock: PostServiceProtocol {
 
     var postsResult: [Post]?
     var postResult: Post?

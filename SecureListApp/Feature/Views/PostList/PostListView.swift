@@ -10,7 +10,8 @@ import SwiftUI
 struct PostListView: View {
     
     @StateObject private var viewModel = PostListViewModel()
-    let navigator: AppNavigator
+    
+    @EnvironmentObject var navigator: AppNavigator
     
     var body: some View {
         content
@@ -18,6 +19,7 @@ struct PostListView: View {
             .task {
                 await viewModel.loadPosts()
             }
+            
     }
     
     @ViewBuilder

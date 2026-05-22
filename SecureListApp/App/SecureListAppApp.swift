@@ -11,12 +11,15 @@ import SwiftUI
 struct SecureListApp: App {
     
     private let securityChecker: DeviceSecurityChecking = JailbreakDetector()
-    
+    private let appNavigator = AppNavigator()
     var body: some Scene {
         WindowGroup {
             switch securityChecker.check() {
             case .safe:
-                AppCoordinator()
+                AppCoordinator(navigator: appNavigator) {
+                    PostListView()
+                }
+                .environmentObject(appNavigator)
             case .jailbroken:
                 FailureContainer()
                     .alert(item: .constant(AppError.security(.deviceJailbroken).alertItem)) { item in

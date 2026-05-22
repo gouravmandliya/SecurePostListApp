@@ -10,9 +10,9 @@ import Combine
 final class PostListViewModel: ObservableObject {
 
     @Published private(set) var state: LoadingState<[Post]> = .idle
-    private let service: PostFetching
+    private let service: PostServiceProtocol
 
-    init(service: PostFetching = PostService()) {
+    init(service: PostServiceProtocol = PostService()) {
         self.service = service
     }
 

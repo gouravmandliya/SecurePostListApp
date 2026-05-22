@@ -7,12 +7,12 @@
 
 import Foundation
 
-protocol PostFetching {
+protocol PostServiceProtocol {
     func fetchPosts() async throws -> [Post]
     func fetchPost(id: Int) async throws -> Post
 }
 
-final class PostService: PostFetching {
+final class PostService: PostServiceProtocol {
 
     private let client: APIClientProtocol
 

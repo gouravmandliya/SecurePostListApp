@@ -7,21 +7,23 @@
 
 import SwiftUI
 
-struct AppCoordinator: View {
-
-    @StateObject private var navigator: AppNavigator = AppNavigator()
+struct AppCoordinator<Content: View>: View {
     
+    @StateObject private var navigator: AppNavigator
+    
+    let content: Content
+    
+    init(navigator: AppNavigator, @ViewBuilder content: () -> Content) {
+        self._navigator = StateObject(wrappedValue: navigator)
+        self.content = content()
+    }
+
     var body: some View {
         NavigationStack(path: $navigator.path) {
-            PostListView(navigator: navigator)
+             content
                 .navigationDestination(for: AppRoute.self) { route in
-                    switch route {
-                    case .posts(.list):
-                        PostListView(navigator: navigator)
-                    case .posts(.detail(postId: let postId)):
-                        PostDetailView(postId: postId, navigator: navigator)
-                    }
-            }
+                    navigator.view(for: route)
+                }
         }
     }
 }

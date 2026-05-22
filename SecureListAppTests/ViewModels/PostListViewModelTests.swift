@@ -21,8 +21,8 @@ final class PostListViewModelTests: XCTestCase {
     }
 
     override func tearDown() {
-        viewModel = nil
         mockService = nil
+        viewModel = nil
         super.tearDown()
     }
 
